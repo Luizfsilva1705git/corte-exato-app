@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administração · Corte Exato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm">
+<header class="adm-top">
+  <svg class="marca" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#1E272D"/><path d="M7 23 L23 7" stroke="#F2B807" stroke-width="3.2" stroke-linecap="round"/><path d="M7 7h7M7 7v7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <div class="adm-tit"><small>Corte Exato</small><b>Administração</b></div>
+  <span id="admQuem" class="muted small"></span>
+  <a class="btn sec peq" href="/">Voltar ao app</a>
+</header>
+<nav class="adm-abas" id="admAbas" role="tablist">
+  <button role="tab" data-aba="resumo" aria-selected="true">Visão geral</button>
+  <button role="tab" data-aba="usuarios" aria-selected="false">Usuários</button>
+  <button role="tab" data-aba="pagamentos" aria-selected="false">Pagamentos</button>
+  <button role="tab" data-aba="log" aria-selected="false">Registro de ações</button>
+</nav>
+<main class="adm-main" id="admMain"><p class="muted">Carregando…</p></main>
+<div id="admToast" class="adm-toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="demo-admin.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

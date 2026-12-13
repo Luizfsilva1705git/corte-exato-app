@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corte Exato Projetos</title>
+<meta name="claude:search" content="Aplicativo de marcenaria para projetar móveis sob medida: monta módulos, vê em 3D, gera lista de peças, plano de corte e orçamento. Abre com uma tela de cadastro e login por e-mail e senha. Visual limpo em cinza e amarelo, parecido com apps de projeto de marcenaria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="authTela" class="auth-tela" hidden>
+  <form id="authForm" class="auth-card" novalidate>
+    <svg class="auth-logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#1E272D"/><path d="M7 23 L23 7" stroke="#F2B807" stroke-width="3.2" stroke-linecap="round"/><path d="M7 7h7M7 7v7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <h1 id="authTitulo">Entrar</h1>
+    <p id="authSub" class="muted"></p>
+    <label class="f" id="authNomeW" hidden><span>Nome</span><input id="authNome" type="text" autocomplete="name"></label>
+    <label class="f" id="authTelW" hidden><span>Telefone</span><input id="authTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(87) 99999-9999"></label>
+    <label class="f"><span>E-mail</span><input id="authEmail" type="email" autocomplete="email" inputmode="email" required></label>
+    <label class="f"><span>Senha</span><input id="authSenha" type="password" required></label>
+    <label class="f" id="authConf" hidden><span>Confirmar senha</span><input type="password" autocomplete="new-password"></label>
+    <label class="auth-ver"><input type="checkbox" id="authVer"> Mostrar senha</label>
+    <p id="authMsg" class="auth-msg" role="alert" hidden></p>
+    <button class="btn blk" id="authEnviar" type="submit">Entrar</button>
+    <p id="authTroca" class="auth-troca"></p>
+  </form>
+</div>
+
+
+<aside class="lateral" aria-label="Menu principal">
+  <div class="marca-lat">
+    <svg class="marca" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="var(--ink)"/><path d="M7 23 L23 7" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/><path d="M7 7h7M7 7v7" stroke="var(--surface)" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <b id="latEmpresa">Corte Exato</b>
+  </div>
+  <nav class="menu" id="menuLat"></nav>
+</aside>
+
+<div class="com-lateral">
+<header class="top">
+  <button class="icon-btn so-mobile" id="btnMenu" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <button class="icon-btn" id="btnVoltar" aria-label="Voltar para os projetos" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="titulo"><small id="topSub">Corte Exato</small><b id="topTitulo">Início</b></div>
+  <button class="btn sec peq" id="btnClaude" hidden aria-label="Abrir o Claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Claude</button>
+  <button class="btn peq" id="btnNovoTopo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Novo projeto</button>
+</header>
+
+<aside class="painel-cl" id="painelCl" aria-label="Claude no Corte Exato" hidden>
+  <div class="pcl-topo"><span class="pcl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></span><div style="flex:1"><b>Claude</b><small id="pclSub">Suplemento do Corte Exato</small></div>
+    <button class="icon-btn" id="pclLimpar" aria-label="Nova conversa" title="Nova conversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+    <button class="icon-btn" id="pclFechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="pcl-msgs" id="pclMsgs" aria-live="polite"></div>
+  <div class="pcl-entrada">
+    <textarea class="in" id="pclTexto" rows="2" placeholder="Peça um móvel, uma mudança ou uma dica…"></textarea>
+    <button class="btn" id="pclEnviar" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7z"/></svg></button>
+  </div>
+</aside>
+
+<main>
+  <section id="v-inicio"></section>
+  <section id="v-prefs" hidden></section>
+  <section id="v-estoque" hidden></section>
+  <section id="v-precos" hidden></section>
+  <section id="v-etiqueta" hidden></section>
+
+  <section id="tab-projeto" hidden></section>
+  <section id="tab-3d" hidden>
+    <button class="btn blk" id="btnAmb3D" style="margin-bottom:12px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M3 9l9-6 9 6v11H3z"/><path d="M9 20v-6h6v6"/></svg>Abrir Ambiente 3D (montar o ambiente)</button>
+    <label class="f" style="margin-top:0" id="amb3dWrap"><span>Ambiente</span><select id="sel3dAmb"></select></label>
+    <div class="viewer" id="viewer"><div class="info" id="info3d"></div></div>
+    <div class="ferr3d">
+      <button class="btn sec" id="btnPortas">Ocultar portas</button>
+      <button class="btn sec" id="btnCentralizar">Centralizar vista</button>
+      <button class="btn sec so-dl" id="btnImagem">Salvar imagem</button>
+    </div>
+    <p class="muted small">Arraste para girar. Use dois dedos (ou a roda do mouse) para aproximar.</p>
+  </section>
+  <section id="tab-pecas" hidden></section>
+  <section id="tab-corte" hidden></section>
+  <section id="tab-orcamento" hidden></section>
+</main>
+</div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="projeto" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="7"/><rect x="13" y="13" width="8" height="7"/></svg>Projeto</button>
+  <button role="tab" data-tab="3d" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>3D</button>
+  <button role="tab" data-tab="pecas" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="4"/><rect x="5" y="11" width="14" height="4"/><rect x="7" y="17" width="10" height="3"/></svg>Peças</button>
+  <button role="tab" data-tab="corte" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14"/><path d="M11 5v14M11 12h10M16 12v7"/></svg>Corte</button>
+  <button role="tab" data-tab="orcamento" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Orçamento</button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastAcao" hidden>Desfazer</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="plano.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
+
+</body></html>
