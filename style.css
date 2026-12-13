@@ -1026,7 +1026,10 @@ textarea.copia{width:100%;min-height:220px;padding:10px;border:1px solid var(--l
 .auth-tela{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .auth-tela[hidden]{display:none}
 .auth-card{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 22px}
-.auth-logo{width:44px;height:44px;display:block;margin-bottom:10px}
+.auth-marca{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.auth-logo{width:44px;height:44px;display:block;flex:none}
+.auth-nome{font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;font-weight:700;font-size:28px;line-height:1;color:var(--ink);letter-spacing:.2px}
+.auth-nome small{display:block;margin-top:4px;font-family:'Barlow',system-ui,sans-serif;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6b7780)}
 .auth-card h1{margin:0 0 2px}
 .auth-card .muted{margin:0 0 10px}
 .auth-ver{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0 10px}
